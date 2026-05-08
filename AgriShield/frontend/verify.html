@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Product | AgriShield</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .verify-terminal {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .upload-area.scanning {
+            border-color: var(--accent-green);
+            background: rgba(0, 230, 118, 0.05);
+            pointer-events: none;
+        }
+
+        .upload-area.scanning .upload-icon {
+            color: var(--accent-green);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i> AgriShield
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="manufacturer.html">Manufacturer</a></li>
+                <li><a href="tracking.html">Tracking</a></li>
+                <li><a href="verify.html" class="active">Verify Product</a></li>
+                <li><a href="dashboard.html">Admin Dashboard</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            
+            <div class="verify-terminal">
+                <div class="text-center fade-in" style="margin-bottom: 40px;">
+                    <h1 style="margin-bottom: 10px;">Product <span style="color: var(--accent-green);">Verification</span> Terminal</h1>
+                    <p class="text-muted">Upload a QR code image or manually enter the Product ID to check authenticity.</p>
+                </div>
+
+                <div class="glass-panel panel fade-in delay-100" style="margin-bottom: 30px;">
+                    <form id="verify-form">
+                        
+                        <div class="scan-container upload-area">
+                            <i class="fas fa-qrcode upload-icon"></i>
+                            <h3 class="upload-text">Drag & Drop QR Code Image Here</h3>
+                            <p class="upload-subtext">or click to browse from your device</p>
+                            <input type="file" id="qr-upload" accept="image/*" style="display: none;">
+                            <button type="button" class="btn btn-outline mt-2" onclick="document.getElementById('qr-upload').click()">Browse Files</button>
+                        </div>
+                        
+                        <div class="divider">OR</div>
+
+                        <div class="form-group" style="max-width: 400px; margin: 0 auto 20px;">
+                            <label class="text-center">Enter Product ID Manually</label>
+                            <input type="text" id="product-id-input" class="form-control text-center" placeholder="e.g., AGRI123 or COPY999" required>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" id="verify-btn" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">
+                                <i class="fas fa-shield-check"></i> Verify Product Authenticity
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Hint for Hackathon Demo -->
+                    <div class="text-center mt-4 pt-2" style="border-top: 1px solid var(--glass-border);">
+                        <p class="text-muted" style="font-size: 0.8rem; margin: 0;">
+                            <i class="fas fa-lightbulb" style="color: var(--warning-yellow);"></i> <strong>Demo Tip:</strong> Use ID <strong>AGRI123</strong> for a genuine product, and <strong>COPY999</strong> to simulate a replay attack.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Verification Result Container -->
+                <div id="result-card" class="glass-panel panel" style="display: none; transition: var(--transition);">
+                    <!-- Content populated by JS -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="js/main.js"></script>
+    <script src="js/verify.js"></script>
+</body>
+</html>

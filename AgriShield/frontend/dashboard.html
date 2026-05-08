@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AgriShield</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container" style="max-width: 100%; padding: 0 40px;">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i> AgriShield <span style="font-size: 0.8rem; background: var(--danger-red); padding: 2px 8px; border-radius: 10px; margin-left: 10px;">ADMIN</span>
+            </div>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li style="padding-left: 20px; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px;">Monitoring System</li>
+                <li><a href="#" class="active"><i class="fas fa-chart-pie"></i> Overview</a></li>
+                <li><a href="#"><i class="fas fa-bell"></i> Fraud Alerts <span class="badge badge-danger" style="margin-left:auto; font-size:0.7rem;">3</span></a></li>
+                <li><a href="#"><i class="fas fa-store"></i> Retailer Monitoring</a></li>
+                <li><a href="#"><i class="fas fa-search"></i> Scan Analytics</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-home"></i> Back to Home</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="dashboard-header fade-in">
+                <div>
+                    <h2 style="margin-bottom: 5px;">Fraud Detection & Monitoring</h2>
+                    <p class="text-muted">Real-time overview of system security and counterfeit attempts.</p>
+                </div>
+                <button class="btn btn-outline"><i class="fas fa-download"></i> Export Report</button>
+            </div>
+
+            <!-- Top Stats -->
+            <div class="stats-grid fade-in delay-100">
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon"><i class="fas fa-box"></i></div>
+                    <div class="stat-info">
+                        <p>Total Secured Products</p>
+                        <h3>15,420</h3>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon"><i class="fas fa-qrcode"></i></div>
+                    <div class="stat-info">
+                        <p>Total Scans Today</p>
+                        <h3>1,250</h3>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card danger pulse-danger">
+                    <div class="stat-icon"><i class="fas fa-shield-virus"></i></div>
+                    <div class="stat-info">
+                        <p>Replay Attacks Prevented</p>
+                        <h3 style="color: var(--danger-red);">842</h3>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon"><i class="fas fa-store"></i></div>
+                    <div class="stat-info">
+                        <p>High Risk Retailers</p>
+                        <h3 style="color: var(--warning-yellow);">14</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="dashboard-grid fade-in delay-200">
+                
+                <div class="glass-panel panel">
+                    <h3 class="panel-header">Scan Activity (7 Days)</h3>
+                    <div style="height: 300px; width: 100%;">
+                        <canvas id="scanChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-panel panel">
+                    <h3 class="panel-header">Live Activity Feed</h3>
+                    <ul class="activity-feed" id="activity-feed">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 & Alerts -->
+            <div class="dashboard-grid fade-in delay-300">
+                
+                <!-- Alerts Table -->
+                <div class="glass-panel panel">
+                    <div class="panel-header">
+                        <h3 style="margin: 0; color: var(--danger-red);"><i class="fas fa-exclamation-circle"></i> Recent Fraud Alerts</h3>
+                        <a href="#" style="font-size: 0.85rem; color: var(--text-muted);">View All</a>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Location</th>
+                                    <th>Scans</th>
+                                    <th>Alert Level</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>COPY999</strong></td>
+                                    <td>Bihar</td>
+                                    <td><span style="color: var(--danger-red); font-weight: bold;">15</span></td>
+                                    <td><span class="badge badge-danger">High Risk</span></td>
+                                    <td><button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;">Investigate</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AGRI-782</strong></td>
+                                    <td>UP</td>
+                                    <td><span style="color: var(--warning-yellow); font-weight: bold;">4</span></td>
+                                    <td><span class="badge badge-warning">Moderate</span></td>
+                                    <td><button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;">Investigate</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AGRI-105</strong></td>
+                                    <td>Haryana</td>
+                                    <td><span style="color: var(--danger-red); font-weight: bold;">8</span></td>
+                                    <td><span class="badge badge-danger">High Risk</span></td>
+                                    <td><button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;">Investigate</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Regions Chart & Info -->
+                <div class="glass-panel panel">
+                    <h3 class="panel-header">Counterfeit Hotspots</h3>
+                    <div style="height: 200px; width: 100%; margin-bottom: 20px;">
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                        <h4 style="margin: 0 0 10px 0; font-size: 0.9rem; color: var(--accent-green);">Replay Detection Active</h4>
+                        <p class="text-muted" style="margin: 0; font-size: 0.85rem;">
+                            "Traditional systems only verify QR existence. AgriShield additionally analyzes suspicious QR reuse behavior across geographies in real-time."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>

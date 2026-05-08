@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Tracking | AgriShield</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i> AgriShield
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="manufacturer.html">Manufacturer</a></li>
+                <li><a href="tracking.html" class="active">Tracking</a></li>
+                <li><a href="verify.html">Verify Product</a></li>
+                <li><a href="dashboard.html">Admin Dashboard</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            
+            <div class="text-center fade-in" style="margin-bottom: 40px;">
+                <h1 style="margin-bottom: 10px;">Supply Chain <span style="color: var(--accent-green);">Tracker</span></h1>
+                <p class="text-muted">Trace the journey of any product from the manufacturing facility to the farmer.</p>
+            </div>
+
+            <!-- Search Area -->
+            <div class="glass-panel panel fade-in delay-100" style="max-width: 600px; margin: 0 auto 40px;">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="track-input" class="form-control" placeholder="Enter Product ID (e.g., AGRI-4050)" style="flex: 1;" value="AGRI-4050">
+                    <button id="track-search-btn" class="btn btn-primary"><i class="fas fa-search"></i> Track</button>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                
+                <!-- Timeline Visualization -->
+                <div class="timeline-wrapper fade-in delay-200">
+                    <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">Product Journey</h3>
+                    
+                    <div id="timeline-container" style="position: relative;">
+                        <!-- Rendered by tracking.js -->
+                        <div class="text-center text-muted" style="padding: 40px 0;">
+                            <i class="fas fa-route" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                            <p>Enter a Product ID to view tracking history.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Controls & Analytics -->
+                <div class="tracking-sidebar fade-in delay-300">
+                    <div class="glass-panel panel" style="margin-bottom: 20px;">
+                        <h3 class="panel-header">Simulation Controls</h3>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">Use this to demonstrate supply chain movement for the hackathon demo.</p>
+                        <button id="simulate-transfer-btn" class="btn btn-outline" style="width: 100%;">
+                            <i class="fas fa-truck"></i> Simulate Next Transfer
+                        </button>
+                    </div>
+
+                    <div class="glass-panel panel" style="margin-bottom: 20px;">
+                        <h3 class="panel-header">Shipment Analytics</h3>
+                        
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                            <div>
+                                <h4 style="margin: 0; color: var(--accent-green);">1,204</h4>
+                                <p class="text-muted" style="margin: 0; font-size: 0.8rem;">Active Shipments</p>
+                            </div>
+                            <i class="fas fa-box" style="color: var(--accent-green); font-size: 1.5rem; opacity: 0.5;"></i>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                            <div>
+                                <h4 style="margin: 0; color: var(--warning-yellow);">12</h4>
+                                <p class="text-muted" style="margin: 0; font-size: 0.8rem;">Delayed Transfers</p>
+                            </div>
+                            <i class="fas fa-clock" style="color: var(--warning-yellow); font-size: 1.5rem; opacity: 0.5;"></i>
+                        </div>
+
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <h4 style="margin: 0; color: var(--danger-red);">3</h4>
+                                <p class="text-muted" style="margin: 0; font-size: 0.8rem;">Suspicious Routes</p>
+                            </div>
+                            <i class="fas fa-exclamation-triangle" style="color: var(--danger-red); font-size: 1.5rem; opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="js/main.js"></script>
+    <script src="js/tracking.js"></script>
+</body>
+</html>
